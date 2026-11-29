@@ -1,11 +1,9 @@
 package ast;
 
-import types.*;
-
 public class AstExpString extends AstExp
 {
 	public String value;
-	
+
 	/******************/
 	/* CONSTRUCTOR(S) */
 	/******************/
@@ -16,30 +14,33 @@ public class AstExpString extends AstExp
 		/******************************/
 		serialNumber = AstNodeSerialNumber.getFresh();
 
+		/***************************************/
+		/* PRINT CORRESPONDING DERIVATION RULE */
+		/***************************************/
 		System.out.format("====================== exp -> STRING( %s )\n", value);
+
+		/*******************************/
+		/* COPY INPUT DATA MEMBERS ... */
+		/*******************************/
 		this.value = value;
 	}
 
-	/******************************************************/
-	/* The printing message for a STRING EXP AST node */
-	/******************************************************/
+	/***************************************************/
+	/* The printing message for a string exp AST node */
+	/***************************************************/
 	public void printMe()
 	{
-		/*******************************/
+		/**********************************/
 		/* AST NODE TYPE = AST STRING EXP */
-		/*******************************/
+		/**********************************/
 		System.out.format("AST NODE STRING( %s )\n",value);
 
-		/***************************************/
-		/* PRINT Node to AST GRAPHVIZ DOT file */
-		/***************************************/
+		/*****************************************************/
+		/* Print to AST GRAPHVIZ DOT file (the value keeps   */
+		/* its quotes, so escape them inside the dot label)  */
+		/*****************************************************/
 		AstGraphviz.getInstance().logNode(
-                serialNumber,
-			String.format("STRING\n%s",value.replace('"','\'')));
-	}
-
-	public Type semantMe()
-	{
-		return TypeString.getInstance();
+				serialNumber,
+			String.format("STRING(%s)",value.replace("\"","\\\"")));
 	}
 }

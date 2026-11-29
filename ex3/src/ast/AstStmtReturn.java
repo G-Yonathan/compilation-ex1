@@ -2,9 +2,9 @@ package ast;
 
 public class AstStmtReturn extends AstStmt
 {
-	/****************/
-	/* DATA MEMBERS */
-	/****************/
+	/*****************/
+	/*  return [exp] */
+	/*****************/
 	public AstExp exp;
 
 	/*******************/
@@ -17,6 +17,15 @@ public class AstStmtReturn extends AstStmt
 		/******************************/
 		serialNumber = AstNodeSerialNumber.getFresh();
 
+		/***************************************/
+		/* PRINT CORRESPONDING DERIVATION RULE */
+		/***************************************/
+		if (exp == null) System.out.print("====================== stmt -> RETURN SEMICOLON\n");
+		else             System.out.print("====================== stmt -> RETURN exp SEMICOLON\n");
+
+		/*******************************/
+		/* COPY INPUT DATA MEMBERS ... */
+		/*******************************/
 		this.exp = exp;
 	}
 
@@ -25,10 +34,10 @@ public class AstStmtReturn extends AstStmt
 	/********************************************************/
 	public void printMe()
 	{
-		/***********************************/
-		/* AST NODE TYPE = AST RETURN STMT */
-		/***********************************/
-		System.out.print("AST NODE STMT RETURN\n");
+		/****************************************/
+		/* AST NODE TYPE = AST RETURN STATEMENT */
+		/****************************************/
+		System.out.print("AST NODE RETURN STMT\n");
 
 		/*****************************/
 		/* RECURSIVELY PRINT exp ... */
@@ -38,9 +47,7 @@ public class AstStmtReturn extends AstStmt
 		/***************************************/
 		/* PRINT Node to AST GRAPHVIZ DOT file */
 		/***************************************/
-		AstGraphviz.getInstance().logNode(
-                serialNumber,
-			"RETURN");
+		AstGraphviz.getInstance().logNode(serialNumber, "RETURN");
 
 		/****************************************/
 		/* PRINT Edges to AST GRAPHVIZ DOT file */

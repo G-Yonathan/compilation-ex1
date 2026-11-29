@@ -1,38 +1,46 @@
 package ast;
 
-import types.*;
-
-public class AstTypeNameList extends AstNode
+public class AstProgram extends AstNode
 {
 	/****************/
 	/* DATA MEMBERS */
 	/****************/
-	public AstTypeName head;
-	public AstTypeNameList tail;
-	
+	public AstDec head;
+	public AstProgram tail;
+
 	/******************/
 	/* CONSTRUCTOR(S) */
 	/******************/
-	public AstTypeNameList(AstTypeName head, AstTypeNameList tail)
+	public AstProgram(AstDec head, AstProgram tail, int line)
 	{
 		/******************************/
 		/* SET A UNIQUE SERIAL NUMBER */
 		/******************************/
 		serialNumber = AstNodeSerialNumber.getFresh();
 
+		/***************************************/
+		/* PRINT CORRESPONDING DERIVATION RULE */
+		/***************************************/
+		if (tail != null) System.out.print("====================== program -> dec program\n");
+		if (tail == null) System.out.print("====================== program -> dec        \n");
+
+		/*******************************/
+		/* COPY INPUT DATA MEMBERS ... */
+		/*******************************/
 		this.head = head;
 		this.tail = tail;
+		this.line = line;
 	}
 
-	/******************************************************/
-	/* The printing message for a type name list AST node */
-	/******************************************************/
+	/**********************************************/
+	/* The printing message for a program AST node */
+	/**********************************************/
 	public void printMe()
 	{
-		/**************************************/
-		/* AST NODE TYPE = AST TYPE NAME LIST */
-		/**************************************/
-		System.out.print("AST TYPE NAME LIST\n");
+		/*******************************/
+		/* AST NODE TYPE = AST PROGRAM */
+		/*******************************/
+		System.out.print("AST NODE PROGRAM\n");
 
 		/*************************************/
 		/* RECURSIVELY PRINT HEAD + TAIL ... */
@@ -45,28 +53,12 @@ public class AstTypeNameList extends AstNode
 		/**********************************/
 		AstGraphviz.getInstance().logNode(
 				serialNumber,
-			"TYPE-NAME\nLIST\n");
-		
+			"PROGRAM");
+
 		/****************************************/
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
 		if (head != null) AstGraphviz.getInstance().logEdge(serialNumber,head.serialNumber);
 		if (tail != null) AstGraphviz.getInstance().logEdge(serialNumber,tail.serialNumber);
-	}
-
-	public TypeList semantMe()
-	{
-		if (tail == null)
-		{
-			return new TypeList(
-				head.semantMe(),
-				null);
-		}
-		else
-		{
-			return new TypeList(
-				head.semantMe(),
-				tail.semantMe());
-		}
 	}
 }

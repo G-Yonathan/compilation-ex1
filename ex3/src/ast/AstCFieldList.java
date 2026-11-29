@@ -1,38 +1,45 @@
 package ast;
 
-import types.*;
-
-public class AstDecList extends AstNode
+public class AstCFieldList extends AstNode
 {
 	/****************/
 	/* DATA MEMBERS */
 	/****************/
 	public AstDec head;
-	public AstDecList tail;
+	public AstCFieldList tail;
 
 	/******************/
 	/* CONSTRUCTOR(S) */
 	/******************/
-	public AstDecList(AstDec head, AstDecList tail)
+	public AstCFieldList(AstDec head, AstCFieldList tail)
 	{
 		/******************************/
 		/* SET A UNIQUE SERIAL NUMBER */
 		/******************************/
 		serialNumber = AstNodeSerialNumber.getFresh();
 
+		/***************************************/
+		/* PRINT CORRESPONDING DERIVATION RULE */
+		/***************************************/
+		if (tail != null) System.out.print("====================== cFieldList -> cField cFieldList\n");
+		if (tail == null) System.out.print("====================== cFieldList -> cField\n");
+
+		/*******************************/
+		/* COPY INPUT DATA MEMBERS ... */
+		/*******************************/
 		this.head = head;
 		this.tail = tail;
 	}
 
-	/********************************************************/
-	/* The printing message for a declaration list AST node */
-	/********************************************************/
+	/***************************************************/
+	/* The printing message for a field list AST node  */
+	/***************************************************/
 	public void printMe()
 	{
-		/********************************/
-		/* AST NODE TYPE = AST DEC LIST */
-		/********************************/
-		System.out.print("AST NODE DEC LIST\n");
+		/************************************/
+		/* AST NODE TYPE = AST C FIELD LIST */
+		/************************************/
+		System.out.print("AST NODE CFIELD LIST\n");
 
 		/*************************************/
 		/* RECURSIVELY PRINT HEAD + TAIL ... */
@@ -43,25 +50,12 @@ public class AstDecList extends AstNode
 		/**********************************/
 		/* PRINT to AST GRAPHVIZ DOT file */
 		/**********************************/
-		AstGraphviz.getInstance().logNode(
-				serialNumber,
-			"DEC\nLIST\n");
-				
+		AstGraphviz.getInstance().logNode(serialNumber, "CFIELD\nLIST");
+
 		/****************************************/
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
 		if (head != null) AstGraphviz.getInstance().logEdge(serialNumber,head.serialNumber);
 		if (tail != null) AstGraphviz.getInstance().logEdge(serialNumber,tail.serialNumber);
-	}
-
-	public Type semantMe()
-	{
-		/*************************************/
-		/* RECURSIVELY PRINT HEAD + TAIL ... */
-		/*************************************/
-		if (head != null) head.semantMe();
-		if (tail != null) tail.semantMe();
-
-		return null;
 	}
 }
