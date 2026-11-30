@@ -92,9 +92,9 @@ flowchart TD
 
 | **Itay** | **Adi** – define the shared helper signatures |
 |---|---|
-| Reviews and approves Adi's signatures | - [ ] `SemanticError(int line)` |
-| | - [ ] `SymbolTable`: `enter(name, type, kind)`, `findEntry(name)`, `findInCurrentScope(name)`, current function return type, current class |
-| | - [ ] `types`: `TypeArray(name, elementType)`, `TypeClass.findMember(name)`, `isSubclassOf(...)`, `canAssign(target, source)`, `canCompare(a, b)` |
+| Reviews and approves Adi's signatures | - [x] `SemanticError(int line)` – checked exception (`extends Exception`); every `semantMe()` is declared `throws SemanticError` |
+| | - [x] `SymbolTable`: `enter(name, type, kind)`, `findEntry(name)`, `findInCurrentScope(name)`, current function return type, current class |
+| | - [x] `types`: `TypeArray(name, elementType)`, `TypeClass.findMember(name)`, `isSubclassOf(...)`, `canAssign(target, source)`, `canCompare(a, b)` |
 
 Adi writes the exact names and parameters (as empty stubs) so both of us can code against them from day one. After Step 0, only the owner of a helper changes its signature.
 
@@ -103,17 +103,17 @@ Adi writes the exact names and parameters (as empty stubs) so both of us can cod
 | **Itay** – symbol table & grammar | **Adi** – types, Main & tests |
 |---|---|
 | **`symboltable/`** | **`types/`** |
-| - [ ] Entry kinds (TYPE / VAR / FUNC): `enter(name, type, kind)`, `findEntry(name)` | - [ ] New `TypeArray(name, elementType)` with `isArray()` |
-| - [ ] `findInCurrentScope(name)` | - [ ] `TypeVoid` gets `name = "void"` |
+| - [ ] Entry kinds (TYPE / VAR / FUNC): `enter(name, type, kind)`, `findEntry(name)` | - [x] New `TypeArray(name, elementType)` with `isArray()` |
+| - [ ] `findInCurrentScope(name)` | - [x] `TypeVoid` gets `name = "void"` |
 | - [ ] Class-aware `find`: local scopes → class & superclasses → global | - [ ] `TypeClass`: member list, `isClass()`, `findMember(name)`, `isSubclassOf(...)` |
-| - [ ] Current function return type and current class | - [ ] `canAssign(target, source)` (PDF 2.4) |
+| - [x] Current function return type and current class | - [ ] `canAssign(target, source)` (PDF 2.4) |
 | - [ ] Register `void` and `PrintString` at startup | - [ ] `canCompare(a, b)` (PDF 2.6) |
 | - [ ] `endScope`: fix `!=` → `.equals` | **`Main.java`** |
 | - [ ] Turn off the debug printing (`printMe()` on every `enter`) | - [ ] `new Parser(l, fileWriter)` |
 | **`cup/CUP_FILE.cup`** | - [ ] Lexical error → `ERROR`; `SemanticError` → `ERROR(line)`; otherwise `OK` |
 | - [ ] Set `line` on every node (statements, class members, params, expressions, `newExp`) | - [ ] Remove `printMe()` / Graphviz calls |
 | | **Other** |
-| | - [ ] New `SemanticError` class (carries `line`) |
+| | - [x] New `SemanticError` class (carries `line`) |
 | | - [ ] Script that runs the 20 tests and compares to `expected_output/` |
 
 ### Step 2 – AST nodes (~2/12 – 10/12)

@@ -26,7 +26,7 @@ public abstract class AstNode
 		System.out.print("AST NODE UNKNOWN\n");
 	}
 	
-	public Type semantMe()
+	public Type semantMe() throws SemanticError
 	{
 		return null;
 	}

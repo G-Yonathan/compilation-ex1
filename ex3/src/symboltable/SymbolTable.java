@@ -1,35 +1,26 @@
-/***********/
 /* PACKAGE */
-/***********/
 package symboltable;
 
-/*******************/
 /* GENERAL IMPORTS */
-/*******************/
 import java.io.PrintWriter;
 
-/*******************/
 /* PROJECT IMPORTS */
-/*******************/
 import types.*;
 
-/****************/
 /* SYMBOL TABLE */
-/****************/
 public class SymbolTable
 {
 	private int hashArraySize = 13;
 	
-	/**********************************************/
-	/* The actual symbol table data structure ... */
-	/**********************************************/
+	/* The actual symbol table data structure */
 	private SymbolTableEntry[] table = new SymbolTableEntry[hashArraySize];
 	private SymbolTableEntry top;
 	private int topIndex = 0;
+	private int scopeDepth = 0; // 0 = global scope, 1 = first nested scope, etc.
+	private TypeFunction currentFunction = null;
+	private TypeClass currentClass = null;
 	
-	/**************************************************************/
-	/* A very primitive hash function for exposition purposes ... */
-	/**************************************************************/
+	/* A very primitive hash function for exposition purposes */
 	private int hash(String s)
 	{
 		if (s.charAt(0) == 'l') {return 1;}
@@ -43,16 +34,17 @@ public class SymbolTable
 		return 12;
 	}
 
+	
 	/****************************************************************************/
 	/* Enter a variable, function, class type or array type to the symbol table */
 	/****************************************************************************/
-	public void enter(String name, Type t)
+	public void enter(String name, Type type, SymbolKind kind)
 	{
 		/*************************************************/
 		/* [1] Compute the hash value for this new entry */
 		/*************************************************/
 		int hashValue = hash(name);
-
+		
 		/******************************************************************************/
 		/* [2] Extract what will eventually be the next entry in the hashed position  */
 		/*     NOTE: this entry can very well be null, but the behaviour is identical */
@@ -62,8 +54,8 @@ public class SymbolTable
 		/**************************************************************************/
 		/* [3] Prepare a new symbol table entry with name, type, next and prevtop */
 		/**************************************************************************/
-		SymbolTableEntry e = new SymbolTableEntry(name,t,hashValue,next,top, topIndex++);
-
+		SymbolTableEntry e = new SymbolTableEntry(name, type, kind, scopeDepth, hashValue, next, top, topIndex++);
+		
 		/**********************************************/
 		/* [4] Update the top of the symbol table ... */
 		/**********************************************/
@@ -78,6 +70,18 @@ public class SymbolTable
 		/* [6] Print Symbol Table */
 		/**************************/
 		printMe();
+	}
+
+	public SymbolTableEntry findEntry(String name) 
+	{ 
+		/* Itay's TODO */
+		return null;
+	}
+
+	public SymbolTableEntry findInCurrentScope(String name) 
+	{ 
+		/* Itay's TODO */
+		return null;
 	}
 
 	/***********************************************/
@@ -111,7 +115,10 @@ public class SymbolTable
 		/************************************************************************/
 		enter(
 			"SCOPE-BOUNDARY",
-			new TypeForScopeBoundaries("NONE"));
+			new TypeForScopeBoundaries("NONE"),
+			null
+		);
+		scopeDepth++;
 
 		/*********************************************/
 		/* Print the symbol table after every change */
@@ -140,6 +147,7 @@ public class SymbolTable
 		table[top.index] = top.next;
 		topIndex = topIndex -1;
 		top = top.prevtop;
+		scopeDepth--;
 
 		/*********************************************/
 		/* Print the symbol table after every change */		
@@ -147,6 +155,33 @@ public class SymbolTable
 		printMe();
 	}
 	
+	/* Check if the current scope is the global scope */
+	public boolean isGlobalScope()
+	{
+		return (scopeDepth == 0);
+	}
+
+	/* Setters and getters for the current function and class */
+	public void setCurrentFunction(TypeFunction func)
+	{
+		this.currentFunction = func;
+	}
+
+	public void setCurrentClass(TypeClass cls)
+	{
+		this.currentClass = cls;
+	}
+
+	public TypeFunction getCurrentFunction()
+	{
+		return this.currentFunction;
+	}
+
+	public TypeClass getCurrentClass()
+	{
+		return this.currentClass;
+	}
+
 	public static int n=0;
 	
 	public void printMe()
@@ -250,8 +285,8 @@ public class SymbolTable
 			/*****************************************/
 			/* [1] Enter primitive types int, string */
 			/*****************************************/
-			instance.enter("int",   TypeInt.getInstance());
-			instance.enter("string", TypeString.getInstance());
+			instance.enter("int",   TypeInt.getInstance(), SymbolKind.TYPE);
+			instance.enter("string", TypeString.getInstance(), SymbolKind.TYPE);
 
 			/*************************************/
 			/* [2] How should we handle void ??? */
@@ -267,7 +302,8 @@ public class SymbolTable
 					"PrintInt",
 					new TypeList(
 						TypeInt.getInstance(),
-						null)));
+						null)), 
+				SymbolKind.FUNC);
 			
 		}
 		return instance;

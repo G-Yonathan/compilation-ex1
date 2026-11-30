@@ -36,7 +36,7 @@ public class AstExpNil extends AstExp
 		AstGraphviz.getInstance().logNode(serialNumber, "NIL");
 	}
 
-	public Type semantMe()
+	public Type semantMe() throws SemanticError
 	{
 		return TypeNil.getInstance();
 	}

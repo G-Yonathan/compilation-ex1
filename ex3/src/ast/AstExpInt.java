@@ -45,7 +45,7 @@ public class AstExpInt extends AstExp
 			String.format("INT(%d)",value));
 	}
 
-	public Type semantMe()
+	public Type semantMe() throws SemanticError
 	{
 		return TypeInt.getInstance();
 	}
