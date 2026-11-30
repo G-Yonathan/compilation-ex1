@@ -105,11 +105,11 @@ Adi writes the exact names and parameters (as empty stubs) so both of us can cod
 | **`symboltable/`** | **`types/`** |
 | - [ ] Entry kinds (TYPE / VAR / FUNC): `enter(name, type, kind)`, `findEntry(name)` | - [x] New `TypeArray(name, elementType)` with `isArray()` |
 | - [ ] `findInCurrentScope(name)` | - [x] `TypeVoid` gets `name = "void"` |
-| - [ ] Class-aware `find`: local scopes → class & superclasses → global | - [ ] `TypeClass`: member list, `isClass()`, `findMember(name)`, `isSubclassOf(...)` |
-| - [x] Current function return type and current class | - [ ] `canAssign(target, source)` (PDF 2.4) |
-| - [ ] Register `void` and `PrintString` at startup | - [ ] `canCompare(a, b)` (PDF 2.6) |
+| - [ ] Class-aware `find`: local scopes → class & superclasses → global | - [x] `TypeClass`: member list, `isClass()`, `findMember(name)`, `isSubclassOf(...)` |
+| - [x] Current function return type and current class | - [x] `canAssign(target, source)` (PDF 2.4) |
+| - [ ] Register `void` and `PrintString` at startup | - [x] `canCompare(a, b)` (PDF 2.6) |
 | - [ ] `endScope`: fix `!=` → `.equals` | **`Main.java`** |
-| - [ ] Turn off the debug printing (`printMe()` on every `enter`) | - [ ] `new Parser(l, fileWriter)` |
+| - [ ] Turn off the debug printing (`printMe()` on every `enter`) | - [x] `new Parser(l, fileWriter)` |
 | **`cup/CUP_FILE.cup`** | - [ ] Lexical error → `ERROR`; `SemanticError` → `ERROR(line)`; otherwise `OK` |
 | - [ ] Set `line` on every node (statements, class members, params, expressions, `newExp`) | - [ ] Remove `printMe()` / Graphviz calls |
 | | **Other** |
