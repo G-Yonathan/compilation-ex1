@@ -88,15 +88,15 @@ flowchart TD
 - [x] `types/TypeNil.java`
 - [x] `AstExpInt.semantMe()` → `TypeInt`, `AstExpNil.semantMe()` → `TypeNil`
 
-### Step 0 – Together, before coding
+### Step 0 – Adi, before coding
 
-Agree on the exact names and parameters of the shared helpers, since both of us call them:
+| **Itay** | **Adi** – define the shared helper signatures |
+|---|---|
+| Reviews and approves Adi's signatures | - [ ] `SemanticError(int line)` |
+| | - [ ] `SymbolTable`: `enter(name, type, kind)`, `findEntry(name)`, `findInCurrentScope(name)`, current function return type, current class |
+| | - [ ] `types`: `TypeArray(name, elementType)`, `TypeClass.findMember(name)`, `isSubclassOf(...)`, `canAssign(target, source)`, `canCompare(a, b)` |
 
-- `SemanticError(int line)`
-- `SymbolTable`: `enter(name, type, kind)`, `findEntry(name)`, `findInCurrentScope(name)`, current function return type, current class
-- `types`: `TypeArray(name, elementType)`, `TypeClass.findMember(name)`, `isSubclassOf(...)`, `canAssign(target, source)`, `canCompare(a, b)`
-
-Only the owner changes a helper's signature after this.
+Adi writes the exact names and parameters (as empty stubs) so both of us can code against them from day one. After Step 0, only the owner of a helper changes its signature.
 
 ### Step 1 – Foundation, in parallel (until ~2/12)
 
