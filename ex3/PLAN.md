@@ -118,14 +118,21 @@ Adi writes the exact names and parameters (as empty stubs) so both of us can cod
 
 ### Step 2 – AST nodes (~2/12 – 10/12)
 
-| **Itay** – declarations, classes, functions (13 nodes, harder logic) | **Adi** – statements, expressions, variables (17 nodes, mostly short) |
+| **Itay** – declarations, classes, functions (13 nodes) | **Adi** – statements, expressions, variables (17 nodes) |
 |---|---|
-| - [ ] `AstProgram` | - [ ] `AstStmtList`, `AstStmtVarDec` |
-| - [ ] `AstTypeInt`, `AstTypeString`, `AstTypeVoid`, `AstTypeId` | - [ ] `AstStmtAssign`, `AstStmtAssignNew` |
-| - [ ] `AstArrayTypedef` | - [ ] `AstStmtIf`, `AstStmtWhile`, `AstStmtCallExp` |
-| - [ ] `AstVarDecExp`, `AstVarDecNewExp` | - [ ] `AstExpBinop`, `AstExpString`, `AstExpVar`, `AstExpCallExp`, `AstExpList` |
-| - [ ] `AstClassDec`, `AstCFieldList` (overriding, overloading, member shadowing) | - [ ] `AstVarSimple`, `AstVarField`, `AstVarSubscript` |
-| - [ ] `AstFuncDec`, `AstParamList`, `AstStmtReturn` | - [ ] `AstNewExp`, `AstCallExp` |
+| - [ ] `AstProgram` | **Batch 1 – no dependencies** |
+| - [ ] `AstTypeInt`, `AstTypeString`, `AstTypeVoid`, `AstTypeId` | - [x] `AstExpInt`, `AstExpNil`, `AstExpString`, `AstExpVar`, `AstExpCallExp` |
+| - [ ] `AstArrayTypedef` | - [x] `AstStmtList`, `AstStmtCallExp` |
+| - [ ] `AstVarDecExp`, `AstVarDecNewExp` | - [x] `AstStmtIf`, `AstStmtWhile` |
+| - [ ] `AstClassDec`, `AstCFieldList` (overriding, overloading, member shadowing) | - [x] `AstStmtAssign`, `AstStmtAssignNew` |
+| - [ ] `AstFuncDec`, `AstParamList`, `AstStmtReturn` | - [x] `AstExpBinop` |
+| | - [x] `AstVarField` |
+| | - [x] `AstVarSubscript` |
+| | **Batch 2 – needs Itay's `AstType*`** |
+| | - [ ] `AstStmtVarDec`, `AstNewExp` |
+| | **Batch 3 – needs Itay's `findEntry`** |
+| | - [ ] `AstVarSimple`, `AstCallExp` |
+| | (`AstExpList` needs no `semantMe()` – `AstCallExp` walks it) |
 
 Why this split:
 - `AstFuncDec` and `AstStmtReturn` stay with Itay: override checks need the method signature, and `return` needs the function context that `AstFuncDec` sets.
