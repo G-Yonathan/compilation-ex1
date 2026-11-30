@@ -19,50 +19,39 @@ public class Main
 		
 		try
 		{
-			/********************************/
-			/* [1] Initialize a file reader */
-			/********************************/
+			/* Initialize a file reader */
 			fileReader = new FileReader(inputFileName);
 
-			/********************************/
-			/* [2] Initialize a file writer */
-			/********************************/
+			/* Initialize a file writer */
 			fileWriter = new PrintWriter(outputFileName);
 			
-			/******************************/
-			/* [3] Initialize a new lexer */
-			/******************************/
+			/* Initialize a new lexer */
 			l = new Lexer(fileReader);
 			
-			/*******************************/
-			/* [4] Initialize a new parser */
-			/*******************************/
+			/* Initialize a new parser */
 			p = new Parser(l, fileWriter);
 
-			/***********************************/
-			/* [5] 3 ... 2 ... 1 ... Parse !!! */
-			/***********************************/
-			ast = (AstProgram) p.parse().value;
+			/* Parsing */
+			try {
+				ast = (AstProgram) p.parse().value;
+			}
+			catch (Error e) {
+				/* the lexer encountered an error */
+				fileWriter.print("ERROR");
+				fileWriter.close();
+				return;
+			}
 			
-			/*************************/
-			/* [6] Print the AST ... */
-			/*************************/
-			ast.printMe();
-
-			/**************************/
-			/* [7] Semant the AST ... */
-			/**************************/
-			ast.semantMe();
+			try {
+				ast.semantMe();
+				fileWriter.print("OK");
+			}
+			catch (SemanticError e) {
+				fileWriter.print("ERROR(" + e.line + ")");
+			}
 			
-			/*************************/
-			/* [8] Close output file */
-			/*************************/
+			/* Close output file */
 			fileWriter.close();
-
-			/*************************************/
-			/* [9] Finalize AST GRAPHIZ DOT file */
-			/*************************************/
-			AstGraphviz.getInstance().finalizeFile();
     	}
 			     
 		catch (Exception e)
