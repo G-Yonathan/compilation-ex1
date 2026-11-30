@@ -26,17 +26,46 @@ public class TypeClass extends Type
 		return true;
 	}
 
+	/* Add a member to the class */
 	public void addMember(TypeClassVarDec member) {
-		/* TODO: Implementation for adding a member to the class */
+		// create a new node for the member
+		TypeClassVarDecList node = new TypeClassVarDecList(member, null);
+		
+		// this is the first member being added
+		if (members == null) { 
+			members = node;
+		} else {
+			TypeClassVarDecList currentMembers = members;
+			while (currentMembers.tail != null) {
+				currentMembers = currentMembers.tail;
+			}
+			// append the new member to the end of the list
+			currentMembers.tail = node; 
+		}
+
 	}
 
+	/* Find a member by name in the class and its ancestors */
 	public TypeClassVarDec findMember(String name) {
-		/* TODO: Implementation for finding a member in the class */
+		// goes over the class and its ancestors
+		for (TypeClass curr_class = this; curr_class != null ; curr_class = curr_class.father) {
+			// search for the member in the current class
+			for (TypeClassVarDecList memberList = curr_class.members; memberList != null; memberList = memberList.tail) {
+				if (memberList.head.name.equals(name)) {
+					return memberList.head;
+				}
+			}
+		}
 		return null;
 	}
 
+	/* Check if this class is a subclass of another */
 	public boolean isSubclassOf(TypeClass other) {
-		/* TODO: Implementation for checking if this class is a subclass of another */
+		for (TypeClass curr_class = this; curr_class != null ; curr_class = curr_class.father) {
+			if (curr_class == other) {
+				return true;
+			}
+		}
 		return false;
 	}
 }
