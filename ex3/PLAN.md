@@ -110,11 +110,11 @@ Adi writes the exact names and parameters (as empty stubs) so both of us can cod
 | - [ ] Register `void` and `PrintString` at startup | - [x] `canCompare(a, b)` (PDF 2.6) |
 | - [ ] `endScope`: fix `!=` → `.equals` | **`Main.java`** |
 | - [ ] Turn off the debug printing (`printMe()` on every `enter`) | - [x] `new Parser(l, fileWriter)` |
-| **`cup/CUP_FILE.cup`** | - [ ] Lexical error → `ERROR`; `SemanticError` → `ERROR(line)`; otherwise `OK` |
-| - [ ] Set `line` on every node (statements, class members, params, expressions, `newExp`) | - [ ] Remove `printMe()` / Graphviz calls |
+| **`cup/CUP_FILE.cup`** | - [x] Lexical error → `ERROR`; `SemanticError` → `ERROR(line)`; otherwise `OK` |
+| - [ ] Set `line` on every node (statements, class members, params, expressions, `newExp`) | - [x] Remove `printMe()` / Graphviz calls |
 | | **Other** |
 | | - [x] New `SemanticError` class (carries `line`) |
-| | - [ ] Script that runs the 20 tests and compares to `expected_output/` |
+| | - [x] Script that runs the 20 tests and compares to `expected_output/` (`bash tests/run_tests.sh`) |
 
 ### Step 2 – AST nodes (~2/12 – 10/12)
 
