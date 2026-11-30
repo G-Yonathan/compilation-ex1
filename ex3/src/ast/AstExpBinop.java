@@ -1,4 +1,5 @@
 package ast;
+import types.*;
 
 public class AstExpBinop extends AstExp
 {
@@ -85,5 +86,46 @@ public class AstExpBinop extends AstExp
 		/****************************************/
 		if (left  != null) AstGraphviz.getInstance().logEdge(serialNumber,left.serialNumber);
 		if (right != null) AstGraphviz.getInstance().logEdge(serialNumber,right.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		// semanting the left and right expressions
+		Type leftType = left.semantMe();
+		Type rightType = right.semantMe();
+		
+		// checking for null types
+		if (leftType == null || rightType == null)
+			throw new SemanticError(line);
+
+		// int+int = int, string+string = string, otherwise error
+		if (op == PLUS)
+		{
+			if (leftType == TypeInt.getInstance() && rightType == TypeInt.getInstance())
+				return TypeInt.getInstance();
+			if (leftType == TypeString.getInstance() && rightType == TypeString.getInstance())
+				return TypeString.getInstance();
+			else
+				throw new SemanticError(line);
+		}
+
+		if (op == EQ)
+		{
+			if (Types.canCompare(leftType, rightType))
+				return TypeInt.getInstance();
+			else
+				throw new SemanticError(line);
+		}
+		
+		if (op == DIVIDE)
+		{
+			if (right instanceof AstExpInt && ((AstExpInt)right).value == 0)
+				throw new SemanticError(line);
+		}
+
+		// for all other operations, both types must be int
+		if (leftType != TypeInt.getInstance() || rightType != TypeInt.getInstance())
+			throw new SemanticError(line);	
+		return TypeInt.getInstance();
 	}
 }

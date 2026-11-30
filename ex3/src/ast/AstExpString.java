@@ -1,4 +1,5 @@
 package ast;
+import types.*;
 
 public class AstExpString extends AstExp
 {
@@ -42,5 +43,10 @@ public class AstExpString extends AstExp
 		AstGraphviz.getInstance().logNode(
 				serialNumber,
 			String.format("STRING(%s)",value.replace("\"","\\\"")));
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		return TypeString.getInstance();
 	}
 }

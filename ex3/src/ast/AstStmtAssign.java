@@ -1,4 +1,5 @@
 package ast;
+import types.*;
 
 public class AstStmtAssign extends AstStmt
 {
@@ -56,5 +57,14 @@ public class AstStmtAssign extends AstStmt
 		/****************************************/
 		if (var != null) AstGraphviz.getInstance().logEdge(serialNumber,var.serialNumber);
 		if (exp != null) AstGraphviz.getInstance().logEdge(serialNumber,exp.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		if (!Types.canAssign(var.semantMe(), exp.semantMe()))
+		{
+			throw new SemanticError(line);
+		}
+		return null;
 	}
 }

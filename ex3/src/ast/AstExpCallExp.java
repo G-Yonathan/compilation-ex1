@@ -1,4 +1,5 @@
 package ast;
+import types.*;
 
 public class AstExpCallExp extends AstExp
 {
@@ -49,5 +50,10 @@ public class AstExpCallExp extends AstExp
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
 		if (callExp != null) AstGraphviz.getInstance().logEdge(serialNumber,callExp.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		return callExp.semantMe();
 	}
 }

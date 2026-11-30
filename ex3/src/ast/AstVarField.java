@@ -1,4 +1,5 @@
 package ast;
+import types.*;
 
 public class AstVarField extends AstVar
 {
@@ -55,5 +56,26 @@ public class AstVarField extends AstVar
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
 		if (var != null) AstGraphviz.getInstance().logEdge(serialNumber,var.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		Type varType = var.semantMe();
+		if (varType == null)
+			throw new SemanticError(line);
+		// check that the variable is of a class type
+		if (!varType.isClass())
+			throw new SemanticError(line);
+
+		// check that the field exists in the class or its superclasses
+		TypeClassVarDec mem = ((TypeClass) varType).findMember(fieldName);
+		if (mem == null)
+			throw new SemanticError(line);
+		// v.f must be a field, not a method
+		Type fieldType = mem.t;
+		if (fieldType instanceof TypeFunction)
+			throw new SemanticError(line);
+
+		return fieldType;
 	}
 }

@@ -1,4 +1,6 @@
 package ast;
+import types.*;
+import symboltable.*;
 
 public class AstStmtWhile extends AstStmt
 {
@@ -56,5 +58,21 @@ public class AstStmtWhile extends AstStmt
 		/****************************************/
 		if (cond != null) AstGraphviz.getInstance().logEdge(serialNumber,cond.serialNumber);
 		if (body != null) AstGraphviz.getInstance().logEdge(serialNumber,body.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		// check if condition is int
+		if (cond.semantMe() != TypeInt.getInstance())
+		{
+			throw new SemanticError(line);
+		}
+		// begin a new scope for the while body
+		SymbolTable.getInstance().beginScope();
+		// semant the body of the while loop 
+		if (body != null) body.semantMe();
+		// end the scope for the while body 
+		SymbolTable.getInstance().endScope();
+		return null;
 	}
 }
