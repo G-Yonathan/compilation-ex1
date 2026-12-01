@@ -1,4 +1,5 @@
 package ast;
+import types.*;
 
 public class AstStmtVarDec extends AstStmt
 {
@@ -52,5 +53,10 @@ public class AstStmtVarDec extends AstStmt
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
 		if (varDec != null) AstGraphviz.getInstance().logEdge(serialNumber,varDec.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError {
+		varDec.semantMe();
+		return null;
 	}
 }

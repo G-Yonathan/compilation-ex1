@@ -1,4 +1,6 @@
 package ast;
+import types.*;
+import symboltable.*;
 
 public class AstCallExp extends AstNode
 {
@@ -65,5 +67,54 @@ public class AstCallExp extends AstNode
 		/****************************************/
 		if (var != null) AstGraphviz.getInstance().logEdge(serialNumber,var.serialNumber);
 		if (list  != null) AstGraphviz.getInstance().logEdge(serialNumber,list.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError {
+		SymbolTable symbolTable = SymbolTable.getInstance();
+		TypeFunction f;
+		// foo(...) : plain call. look the name up where the call is written
+		if (var == null) {
+			SymbolTableEntry entry = symbolTable.findEntry(id);
+			if (entry == null) {
+				throw new SemanticError(line);
+			}
+			if (entry.kind != SymbolKind.FUNC) {
+				throw new SemanticError(line);
+			}
+			f = (TypeFunction) entry.type;
+		}
+
+		// bar.foo(...) : method call. look the name up in the class of the object
+		else {
+			Type t = var.semantMe();
+			// bar must be class
+			if (t == null || !t.isClass()) {
+				throw new SemanticError(line);
+			}
+			TypeClassVarDec member = ((TypeClass) t).findMember(id);
+			// bar must have a method called foo
+			if (member == null || !(member.t instanceof TypeFunction)) {
+				throw new SemanticError(line);
+			}
+			f = (TypeFunction) member.t;
+		}
+
+		// check the arguments
+		TypeList params = f.params;
+		AstExpList args = list;
+		while (params != null && args != null) {
+			if (!Types.canAssign(params.head, args.exp.semantMe())) {
+				throw new SemanticError(line);
+			}
+			params = params.tail;
+			args = args.list;
+		}
+		// check that the number of arguments is correct
+		if (params != null || args != null) {
+			throw new SemanticError(line);
+		}
+
+		// return the return type of the function
+		return f.returnType;
 	}
 }

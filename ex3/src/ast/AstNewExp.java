@@ -1,4 +1,5 @@
 package ast;
+import types.*;
 
 public class AstNewExp extends AstNode
 {
@@ -57,5 +58,23 @@ public class AstNewExp extends AstNode
 		/****************************************/
 		if (type != null) AstGraphviz.getInstance().logEdge(serialNumber,type.serialNumber);
 		if (exp  != null) AstGraphviz.getInstance().logEdge(serialNumber,exp.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError {
+		Type t = type.semantMe();
+		if (t == null) throw new SemanticError(line);
+		// new T : T must be a class
+		if (exp == null) {
+			if (!t.isClass()) throw new SemanticError(line);
+			return t;
+		}
+		Type e = exp.semantMe();
+		// new T[e] : T not void, e is int, constant e > 0
+		if (t == TypeVoid.getInstance()) throw new SemanticError(line);
+		if (e != TypeInt.getInstance()) throw new SemanticError(line);
+		if (exp instanceof AstExpInt && ((AstExpInt)exp).value <= 0) throw new SemanticError(line);
+		
+		// anonymous array over T - canAssign accepts it into any array type over exactly T
+		return new TypeArray(null, t);
 	}
 }

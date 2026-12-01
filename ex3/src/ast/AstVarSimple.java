@@ -1,4 +1,6 @@
 package ast;
+import types.*;
+import symboltable.*;
 
 public class AstVarSimple extends AstVar
 {
@@ -45,5 +47,17 @@ public class AstVarSimple extends AstVar
 		AstGraphviz.getInstance().logNode(
 				serialNumber,
 			String.format("SIMPLE\nVAR\n(%s)",name));
+	}
+
+	public Type semantMe() throws SemanticError {
+		SymbolTable symbolTable = SymbolTable.getInstance();
+		SymbolTableEntry entry = symbolTable.findEntry(name);
+		if (entry == null) {
+			throw new SemanticError(line);
+		}
+		if (entry.kind != SymbolKind.VAR) {
+			throw new SemanticError(line);
+		}
+		return entry.type;
 	}
 }
