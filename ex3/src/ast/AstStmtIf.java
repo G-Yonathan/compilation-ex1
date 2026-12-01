@@ -83,13 +83,13 @@ public class AstStmtIf extends AstStmt
 		}
 		// end the scope for the if body
 		SymbolTable.getInstance().endScope();
-		// begin a new scope for the else body
-		SymbolTable.getInstance().beginScope();
+		
+		// else body in its own scope - only if there is an else
 		if (elseBody != null) {
+			SymbolTable.getInstance().beginScope();
 			elseBody.semantMe();
+			SymbolTable.getInstance().endScope();
 		}
-		// end the scope for the else body
-		SymbolTable.getInstance().endScope();
 		return null;
 	}
 }

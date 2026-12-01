@@ -8,21 +8,21 @@ public class Types {
         if (target == null || source == null) {
             return false;
         }
-        // int x = 7;
+        // int x := 7;
         if (target == TypeInt.getInstance()) {
             if (source == TypeInt.getInstance()) {
                 return true;
             }
             return false;
         }
-        // string s = "hello";
+        // string s := "hello";
         if (target == TypeString.getInstance()) {
             if (source == TypeString.getInstance()) {
                 return true;
             }
             return false;
         }
-        // Point p = nil; array a = nil;
+        // Point p := nil; IntArray a := nil;
         if (source == TypeNil.getInstance()) {
             return target.isClass() || target.isArray();
         }

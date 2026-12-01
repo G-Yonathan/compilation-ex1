@@ -48,9 +48,9 @@ public class TypeClass extends Type
 	/* Find a member by name in the class and its ancestors */
 	public TypeClassVarDec findMember(String name) {
 		// goes over the class and its ancestors
-		for (TypeClass curr_class = this; curr_class != null ; curr_class = curr_class.father) {
+		for (TypeClass currClass = this; currClass != null ; currClass = currClass.father) {
 			// search for the member in the current class
-			for (TypeClassVarDecList memberList = curr_class.members; memberList != null; memberList = memberList.tail) {
+			for (TypeClassVarDecList memberList = currClass.members; memberList != null; memberList = memberList.tail) {
 				if (memberList.head.name.equals(name)) {
 					return memberList.head;
 				}
@@ -61,8 +61,8 @@ public class TypeClass extends Type
 
 	/* Check if this class is a subclass of another */
 	public boolean isSubclassOf(TypeClass other) {
-		for (TypeClass curr_class = this; curr_class != null ; curr_class = curr_class.father) {
-			if (curr_class == other) {
+		for (TypeClass currClass = this; currClass != null ; currClass = currClass.father) {
+			if (currClass == other) {
 				return true;
 			}
 		}
