@@ -110,6 +110,7 @@ Adi writes the exact names and parameters (as empty stubs) so both of us can cod
 | - [ ] Register `void` and `PrintString` at startup | - [x] `canCompare(a, b)` (PDF 2.6) |
 | - [ ] `endScope`: fix `!=` → `.equals` | **`Main.java`** |
 | - [ ] Turn off the debug printing (`printMe()` on every `enter`) | - [x] `new Parser(l, fileWriter)` |
+| - [ ] Remove the old `find(name)` once `findEntry` works, so nobody calls it by mistake | |
 | **`cup/CUP_FILE.cup`** | - [x] Lexical error → `ERROR`; `SemanticError` → `ERROR(line)`; otherwise `OK` |
 | - [x] Set `line` on every node (statements, class members, params, expressions, `newExp`) – done by Adi `:)` It's OK you'll just do ex4+ex5 | - [x] Remove `printMe()` / Graphviz calls |
 | | **Other** |
@@ -126,18 +127,24 @@ Adi writes the exact names and parameters (as empty stubs) so both of us can cod
 | - [ ] `AstVarDecExp`, `AstVarDecNewExp` | - [x] `AstStmtIf`, `AstStmtWhile` |
 | - [ ] `AstClassDec`, `AstCFieldList` (overriding, overloading, member shadowing) | - [x] `AstStmtAssign`, `AstStmtAssignNew` |
 | - [ ] `AstFuncDec`, `AstParamList`, `AstStmtReturn` | - [x] `AstExpBinop` |
-| | - [x] `AstVarField` |
-| | - [x] `AstVarSubscript` |
-| | **Batch 2 – needs Itay's `AstType*`** |
-| | - [ ] `AstStmtVarDec`, `AstNewExp` |
-| | **Batch 3 – needs Itay's `findEntry`** |
-| | - [ ] `AstVarSimple`, `AstCallExp` |
+| | - [x] `AstVarField`, `AstVarSubscript` |
+| | **Batch 2 – uses Itay's `AstType*`** |
+| | - [x] `AstStmtVarDec`, `AstNewExp` |
+| | **Batch 3 – uses Itay's `findEntry`** |
+| | - [x] `AstVarSimple` |
+| | - [x] `AstCallExp` |
 | | (`AstExpList` needs no `semantMe()` – `AstCallExp` walks it) |
 
 Why this split:
 - `AstFuncDec` and `AstStmtReturn` stay with Itay: override checks need the method signature, and `return` needs the function context that `AstFuncDec` sets.
 - `AstCallExp` goes to Adi: it is mostly argument checks with `canAssign`, which Adi writes in Step 1.
 - Each of us builds in Step 1 the foundation piece our own nodes use most.
+
+### To decide together (Itay & Adi)
+
+- [ ] **`findEntry` for inherited members.** Inside a class, `findEntry(name)` may find the name through the superclass chain (`findMember`), which returns a `TypeClassVarDec`, not a `SymbolTableEntry`. Proposal: `findEntry` always returns a `SymbolTableEntry`; for a member found in a superclass it wraps it in a new entry with `kind = FUNC` if `member.t` is a `TypeFunction`, otherwise `kind = VAR`. The class's own members are entered into the table the same way (fields as VAR, methods as FUNC). Adi's `AstVarSimple` and `AstCallExp` rely on this.
+- [ ] **`nil = nil`.** Not covered by the PDF. `Types.canCompare` currently returns `false` (nil is neither a class nor an array). Keep it, or allow it – a one-line change either way.
+- [ ] **Remove the ex2 debug prints from the AST node constructors.** 32 constructors print lines like `====================== var -> var DOT ID( x )` to the console on every parse. They do not affect the output file, but clutter the console when debugging. Do it in one commit when neither of us has open changes in `src/ast/`, to avoid merge conflicts.
 
 ### Step 3 – Together (10/12 – 16/12)
 
