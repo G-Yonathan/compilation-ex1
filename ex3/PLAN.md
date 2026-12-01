@@ -111,7 +111,7 @@ Adi writes the exact names and parameters (as empty stubs) so both of us can cod
 | - [ ] `endScope`: fix `!=` → `.equals` | **`Main.java`** |
 | - [ ] Turn off the debug printing (`printMe()` on every `enter`) | - [x] `new Parser(l, fileWriter)` |
 | **`cup/CUP_FILE.cup`** | - [x] Lexical error → `ERROR`; `SemanticError` → `ERROR(line)`; otherwise `OK` |
-| - [ ] Set `line` on every node (statements, class members, params, expressions, `newExp`) | - [x] Remove `printMe()` / Graphviz calls |
+| - [x] Set `line` on every node (statements, class members, params, expressions, `newExp`) – done by Adi `:)` It's OK you'll just do ex4+ex5 | - [x] Remove `printMe()` / Graphviz calls |
 | | **Other** |
 | | - [x] New `SemanticError` class (carries `line`) |
 | | - [x] Script that runs the 20 tests and compares to `expected_output/` (`bash tests/run_tests.sh`) |
