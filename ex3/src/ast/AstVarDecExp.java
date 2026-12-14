@@ -1,4 +1,11 @@
 package ast;
+import symboltable.SymbolKind;
+import symboltable.SymbolTable;
+import types.Type;
+import types.TypeClass;
+import types.TypeClassVarDec;
+import types.TypeVoid;
+import types.Types;
 
 public class AstVarDecExp extends AstVarDec
 {
@@ -63,5 +70,38 @@ public class AstVarDecExp extends AstVarDec
 		/****************************************/
 		if (type != null) AstGraphviz.getInstance().logEdge(serialNumber,type.serialNumber);
 		if (exp  != null) AstGraphviz.getInstance().logEdge(serialNumber,exp.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		SymbolTable symbolTable = SymbolTable.getInstance();
+		Type declaredType = type.semantMe();
+		if (declaredType == null || declaredType == TypeVoid.getInstance()
+				|| symbolTable.findInCurrentScope(id) != null)
+		{
+			throw new SemanticError(line);
+		}
+		
+		// Check if the variable is a class member and if it overrides a member from the parent class
+		TypeClass currentClass = symbolTable.getCurrentClass();
+		if (currentClass != null && symbolTable.getCurrentFunction() == null
+				&& currentClass.father != null && currentClass.father.findMember(id) != null)
+		{
+			throw new SemanticError(line);
+		}
+
+		// Check if the variable is assigned an expression and if the types are compatible
+		if (exp != null && !Types.canAssign(declaredType, exp.semantMe()))
+		{
+			throw new SemanticError(line);
+		}
+
+		// Enter the variable into the symbol table
+		symbolTable.enter(id, declaredType, SymbolKind.VAR);
+		if (currentClass != null && symbolTable.getCurrentFunction() == null)
+		{
+			currentClass.addMember(new TypeClassVarDec(declaredType, id));
+		}
+		return null;
 	}
 }

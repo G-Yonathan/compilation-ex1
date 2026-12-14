@@ -72,7 +72,8 @@ public class AstNewExp extends AstNode
 		// new T[e] : T not void, e is int, constant e > 0
 		if (t == TypeVoid.getInstance()) throw new SemanticError(line);
 		if (e != TypeInt.getInstance()) throw new SemanticError(line);
-		if (exp instanceof AstExpInt && ((AstExpInt)exp).value <= 0) throw new SemanticError(line);
+		Integer constantSize = exp.constantIntValue();
+		if (constantSize != null && constantSize <= 0) throw new SemanticError(line);
 		
 		// anonymous array over T - canAssign accepts it into any array type over exactly T
 		return new TypeArray(null, t);

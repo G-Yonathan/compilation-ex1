@@ -1,4 +1,5 @@
 package ast;
+import types.Type;
 
 public class AstCFieldList extends AstNode
 {
@@ -57,5 +58,12 @@ public class AstCFieldList extends AstNode
 		/****************************************/
 		if (head != null) AstGraphviz.getInstance().logEdge(serialNumber,head.serialNumber);
 		if (tail != null) AstGraphviz.getInstance().logEdge(serialNumber,tail.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		if (head != null) head.semantMe();
+		if (tail != null) tail.semantMe();
+		return null;
 	}
 }

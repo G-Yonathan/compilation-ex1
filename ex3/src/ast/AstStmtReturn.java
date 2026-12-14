@@ -1,4 +1,9 @@
 package ast;
+import symboltable.SymbolTable;
+import types.Type;
+import types.TypeFunction;
+import types.TypeVoid;
+import types.Types;
 
 public class AstStmtReturn extends AstStmt
 {
@@ -53,5 +58,29 @@ public class AstStmtReturn extends AstStmt
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
 		if (exp != null) AstGraphviz.getInstance().logEdge(serialNumber,exp.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		TypeFunction function = SymbolTable.getInstance().getCurrentFunction();
+		if (function == null)
+		{
+			throw new SemanticError(line);
+		}
+
+		Type expectedType = function.returnType;
+		if (exp == null)
+		{
+			if (expectedType != TypeVoid.getInstance())
+			{
+				throw new SemanticError(line);
+			}
+		}
+		else if (expectedType == TypeVoid.getInstance()
+				|| !Types.canAssign(expectedType, exp.semantMe()))
+		{
+			throw new SemanticError(line);
+		}
+		return null;
 	}
 }

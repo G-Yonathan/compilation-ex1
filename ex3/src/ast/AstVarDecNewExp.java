@@ -1,4 +1,11 @@
 package ast;
+import symboltable.SymbolKind;
+import symboltable.SymbolTable;
+import types.Type;
+import types.TypeClass;
+import types.TypeClassVarDec;
+import types.TypeVoid;
+import types.Types;
 
 public class AstVarDecNewExp extends AstVarDec
 {
@@ -57,5 +64,35 @@ public class AstVarDecNewExp extends AstVarDec
 		/****************************************/
 		if (type   != null) AstGraphviz.getInstance().logEdge(serialNumber,type.serialNumber);
 		if (newExp != null) AstGraphviz.getInstance().logEdge(serialNumber,newExp.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		SymbolTable symbolTable = SymbolTable.getInstance();
+		Type declaredType = type.semantMe();
+		if (declaredType == null || declaredType == TypeVoid.getInstance()
+				|| symbolTable.findInCurrentScope(id) != null)
+		{
+			throw new SemanticError(line);
+		}
+
+		TypeClass currentClass = symbolTable.getCurrentClass();
+		if (currentClass != null && symbolTable.getCurrentFunction() == null
+				&& currentClass.father != null && currentClass.father.findMember(id) != null)
+		{
+			throw new SemanticError(line);
+		}
+
+		if (!Types.canAssign(declaredType, newExp.semantMe()))
+		{
+			throw new SemanticError(line);
+		}
+
+		symbolTable.enter(id, declaredType, SymbolKind.VAR);
+		if (currentClass != null && symbolTable.getCurrentFunction() == null)
+		{
+			currentClass.addMember(new TypeClassVarDec(declaredType, id));
+		}
+		return null;
 	}
 }

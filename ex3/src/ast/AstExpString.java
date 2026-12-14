@@ -49,4 +49,9 @@ public class AstExpString extends AstExp
 	{
 		return TypeString.getInstance();
 	}
+
+	public String constantStringValue()
+	{
+		return value.substring(1, value.length() - 1);
+	}
 }

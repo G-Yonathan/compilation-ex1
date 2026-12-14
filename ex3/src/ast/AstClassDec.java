@@ -1,4 +1,9 @@
 package ast;
+import symboltable.SymbolKind;
+import symboltable.SymbolTable;
+import symboltable.SymbolTableEntry;
+import types.Type;
+import types.TypeClass;
 
 public class AstClassDec extends AstDec
 {
@@ -63,5 +68,41 @@ public class AstClassDec extends AstDec
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
 		if (fields != null) AstGraphviz.getInstance().logEdge(serialNumber,fields.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		SymbolTable symbolTable = SymbolTable.getInstance();
+		if (symbolTable.findInCurrentScope(id) != null)
+		{
+			throw new SemanticError(line);
+		}
+
+		TypeClass parent = null;
+		if (parentId != null)
+		{
+			SymbolTableEntry parentEntry = symbolTable.findEntry(parentId);
+			if (parentEntry == null || parentEntry.kind != SymbolKind.TYPE || !parentEntry.type.isClass())
+			{
+				throw new SemanticError(line);
+			}
+			parent = (TypeClass) parentEntry.type;
+		}
+
+		TypeClass classType = new TypeClass(parent, id, null);
+		symbolTable.enter(id, classType, SymbolKind.TYPE);
+		TypeClass previousClass = symbolTable.getCurrentClass();
+		symbolTable.setCurrentClass(classType);
+		symbolTable.beginScope();
+		try
+		{
+			if (fields != null) fields.semantMe();
+		}
+		finally
+		{
+			symbolTable.endScope();
+			symbolTable.setCurrentClass(previousClass);
+		}
+		return null;
 	}
 }
