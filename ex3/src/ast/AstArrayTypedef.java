@@ -1,4 +1,9 @@
 package ast;
+import symboltable.SymbolKind;
+import symboltable.SymbolTable;
+import types.Type;
+import types.TypeArray;
+import types.TypeVoid;
 
 public class AstArrayTypedef extends AstDec
 {
@@ -55,5 +60,25 @@ public class AstArrayTypedef extends AstDec
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
 		if (elementType != null) AstGraphviz.getInstance().logEdge(serialNumber,elementType.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		SymbolTable symbolTable = SymbolTable.getInstance();
+		// Check if the array type name is already defined in the current scope
+		if (symbolTable.findInCurrentScope(id) != null)
+		{
+			throw new SemanticError(line);
+		}
+
+		Type element = elementType.semantMe();
+		if (element == null || element == TypeVoid.getInstance())
+		{
+			throw new SemanticError(line);
+		}
+
+		TypeArray arrayType = new TypeArray(id, element);
+		symbolTable.enter(id, arrayType, SymbolKind.TYPE);
+		return null;
 	}
 }

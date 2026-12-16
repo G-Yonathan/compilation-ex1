@@ -1,4 +1,6 @@
 package ast;
+import types.Type;
+import types.TypeInt;
 
 public class AstTypeInt extends AstType
 {
@@ -37,5 +39,10 @@ public class AstTypeInt extends AstType
 		/* Print to AST GRAPHVIZ DOT file */
 		/**********************************/
 		AstGraphviz.getInstance().logNode(serialNumber, "TYPE\nint");
+	}
+
+	public Type semantMe()
+	{
+		return TypeInt.getInstance();
 	}
 }

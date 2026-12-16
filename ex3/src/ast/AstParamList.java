@@ -1,4 +1,8 @@
 package ast;
+import symboltable.SymbolKind;
+import symboltable.SymbolTable;
+import types.Type;
+import types.TypeVoid;
 
 public class AstParamList extends AstNode
 {
@@ -62,5 +66,19 @@ public class AstParamList extends AstNode
 		/****************************************/
 		if (type != null) AstGraphviz.getInstance().logEdge(serialNumber,type.serialNumber);
 		if (tail != null) AstGraphviz.getInstance().logEdge(serialNumber,tail.serialNumber);
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		SymbolTable symbolTable = SymbolTable.getInstance();
+		Type parameterType = type.semantMe();
+		if (parameterType == null || parameterType == TypeVoid.getInstance()
+				|| symbolTable.findInCurrentScope(id) != null)
+		{
+			throw new SemanticError(line);
+		}
+		symbolTable.enter(id, parameterType, SymbolKind.VAR);
+		if (tail != null) tail.semantMe();
+		return null;
 	}
 }

@@ -1,4 +1,6 @@
 package ast;
+import symboltable.SymbolTable;
+import types.Type;
 
 public class AstProgram extends AstNode
 {
@@ -61,4 +63,13 @@ public class AstProgram extends AstNode
 		if (head != null) AstGraphviz.getInstance().logEdge(serialNumber,head.serialNumber);
 		if (tail != null) AstGraphviz.getInstance().logEdge(serialNumber,tail.serialNumber);
 	}
+
+	public Type semantMe() throws SemanticError
+	{
+		SymbolTable.getInstance();
+		if (head != null) head.semantMe();
+		if (tail != null) tail.semantMe();
+		return null;
+	}
+
 }

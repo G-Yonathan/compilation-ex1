@@ -71,7 +71,8 @@ public class AstVarSubscript extends AstVar
 		}
 		
 		// a[-2] is illegal : a constant subscript must be >=0
-		if (subscript instanceof AstExpInt && ((AstExpInt)subscript).value < 0)
+		Integer constantIndex = subscript.constantIntValue();
+		if (constantIndex != null && constantIndex < 0)
 		{
 			throw new SemanticError(line);
 		}

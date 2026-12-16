@@ -49,4 +49,9 @@ public class AstExpInt extends AstExp
 	{
 		return TypeInt.getInstance();
 	}
+
+	public Integer constantIntValue()
+	{
+		return value;
+	}
 }

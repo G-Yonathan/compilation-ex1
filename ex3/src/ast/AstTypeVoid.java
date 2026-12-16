@@ -1,4 +1,6 @@
 package ast;
+import types.Type;
+import types.TypeVoid;
 
 public class AstTypeVoid extends AstType
 {
@@ -37,5 +39,10 @@ public class AstTypeVoid extends AstType
 		/* Print to AST GRAPHVIZ DOT file */
 		/**********************************/
 		AstGraphviz.getInstance().logNode(serialNumber, "TYPE\nvoid");
+	}
+
+	public Type semantMe()
+	{
+		return TypeVoid.getInstance();
 	}
 }

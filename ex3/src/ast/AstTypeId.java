@@ -1,4 +1,8 @@
 package ast;
+import symboltable.SymbolKind;
+import symboltable.SymbolTable;
+import symboltable.SymbolTableEntry;
+import types.Type;
 
 public class AstTypeId extends AstType
 {
@@ -44,5 +48,15 @@ public class AstTypeId extends AstType
 		/* Print to AST GRAPHVIZ DOT file */
 		/**********************************/
 		AstGraphviz.getInstance().logNode(serialNumber, String.format("TYPE\n%s", name));
+	}
+
+	public Type semantMe() throws SemanticError
+	{
+		SymbolTableEntry entry = SymbolTable.getInstance().findEntry(name);
+		if (entry == null || entry.kind != SymbolKind.TYPE)
+		{
+			throw new SemanticError(line);
+		}
+		return entry.type;
 	}
 }
